@@ -1,493 +1,167 @@
-/* Base styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ── Hero buttons row ── */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
 }
 
-body {
-    font-family: 'Poppins', sans-serif;
-    line-height: 1.6;
-    background: #0a192f;
-    color: #fff;
-    overflow-x: hidden;
-    width: 100%;
+.cta-secondary {
+  background: transparent;
+  border-color: #8892b0;
+  color: #8892b0;
+}
+.cta-secondary:hover {
+  border-color: #64ffda;
+  color: #64ffda;
+  background: rgba(100,255,218,0.05);
+}
+.cta-secondary i { margin-right: 0.4rem; }
+
+/* ── Typewriter cursor ── */
+.cursor {
+  color: #64ffda;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(100,255,218,0.2);
+}
+.timeline-item { position: relative; margin-bottom: 2.5rem; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: -1.85rem;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #64ffda;
+  border: 2px solid #0a192f;
+  box-shadow: 0 0 8px rgba(100,255,218,0.5);
+}
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+.timeline-header h3 { color: #ccd6f6; font-size: 1.1rem; font-weight: 600; }
+.timeline-date {
+  color: #64ffda;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.timeline-org {
+  color: #8892b0;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+.timeline-detail { color: #8892b0; font-size: 0.9rem; line-height: 1.6; }
+
+/* ── Tech stack grid ── */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+}
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.2rem;
+  background: rgba(17,34,64,0.9);
+  border-radius: 8px;
+  border: 1px solid rgba(100,255,218,0.1);
+  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  cursor: default;
+}
+.tech-item:hover {
+  transform: translateY(-5px);
+  background-color: rgba(100,255,218,0.08);
+  border-color: rgba(100,255,218,0.3);
+}
+.tech-item img { width: 40px; height: 40px; }
+.tech-item span { color: #8892b0; font-size: 0.85rem; text-align: center; }
+
+/* ── Project cards upgrade ── */
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.tag {
+  background: rgba(100,255,218,0.1);
+  color: #64ffda;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  border: 1px solid rgba(100,255,218,0.2);
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #64ffda;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+.project-link:hover { color: #fff; }
+.project-card { justify-content: flex-start; }
+
+/* ── Projects 3-column on wider screens ── */
+@media screen and (min-width: 900px) {
+  .projects-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* Navbar */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    background-color: rgba(10, 25, 47, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 1.5rem 0;
-    display: flex;
-    justify-content: center;
+/* ── Back to top ── */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(100,255,218,0.1);
+  border: 1px solid rgba(100,255,218,0.3);
+  color: #64ffda;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.3s ease;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+.back-to-top:hover { background: rgba(100,255,218,0.2); }
 
-/* Hamburger menu - hidden on desktop */
-.hamburger {
-    display: none;
-}
+/* ── Active nav link ── */
+.nav-links a.active-link { color: #64ffda; }
+.nav-links a.active-link::after { width: 100%; }
 
-/* Nav links */
-.nav-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    list-style: none;
-    gap: 3rem;
-    max-width: 1200px;
-    width: 100%;
-}
+/* ── GitHub icon fix for dark mode ── */
+.tech-item img[alt="GitHub"] { filter: invert(1); }
 
-.nav-links li a {
-    color: white;
-    text-decoration: none;
-    font-size: 1.1rem;
-    padding: 0.5rem 1rem;
-    position: relative;
-}
-
-.nav-links a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background-color: #64ffda;
-    transition: width 0.3s ease;
-}
-
-.nav-links a:hover::after {
-    width: 100%;
-}
-
-/* Hero Section */
-.hero {
-    padding-top: 80px;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 2rem;
-}
-
-.hero-content h1 {
-    font-size: 3.5rem;
-    margin-bottom: 1rem;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 0.8s ease forwards;
-    color: #fff;
-    font-weight: 600;
-}
-
-.hero-subtitle {
-    font-size: 1.5rem;
-    color: #64ffda;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 0.8s ease 0.2s forwards;
-}
-
-.second-line {
-    font-size: 1.3rem;
-    color: #8892b0;
-    animation-delay: 0.3s;
-    margin-top: 0.5rem;
-}
-
-.location {
-    color: #8892b0;
-    font-size: 1.1rem;
-    margin-top: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 1.2s ease 0.6s forwards;
-}
-
-.location i {
-    color: #64ffda;
-    font-size: 1rem;
-}
-
-.location:hover {
-    color: #64ffda;
-    transform: translateY(-2px);
-    transition: all 0.3s ease;
-}
-
-/* Uniform Section Container */
-section {
-    width: 100%;
-    max-width: 1000px; /* Consistent width for all sections */
-    margin: 0 auto;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Cards (for About, etc.) */
-.card, .technologies-card, .about-card {
-    background: rgba(17, 34, 64, 0.7);
-    border-radius: 8px;
-    padding: 2rem;
-    margin: 2rem 0;
-    width: 100%;
-    box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
-    border: 1px solid rgba(100, 255, 218, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover, .technologies-card:hover, .about-card:hover {
-    box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.9);
-    transform: translateY(-5px);
-}
-
-/* Projects Section */
-.projects-card {
-    margin: 2rem 0;
-    background: rgba(17, 34, 64, 0.7);
-    padding: 2rem;
-    width: 100%;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    padding: 2rem;
-    width: 100%;
-}
-
-.project-card {
-    background: rgba(17, 34, 64, 0.9);
-    border-radius: 8px;
-    padding: 2rem;
-    transition: transform 0.3s ease, background-color 0.3s ease;
-    border: 1px solid rgba(100, 255, 218, 0.1);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    cursor: pointer;
-    width: 100%;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    background-color: rgba(100, 255, 218, 0.1);
-}
-
-.project-card h3 {
-    color: #64ffda;
-    margin-bottom: 1rem;
-}
-
-.project-card p {
-    color: #8892b0;
-    margin-bottom: 1.5rem;
-}
-
-/* CTA Button */
-.cta-button {
-    display: inline-block;
-    padding: 1rem 2rem;
-    margin-top: 2rem;
-    background: transparent;
-    border: 2px solid #64ffda;
-    color: #64ffda;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background 0.3s ease, color 0.3s ease;
-}
-
-.cta-button:hover {
-    background: rgba(100, 255, 218, 0.1);
-}
-
-/* Animations */
-@keyframes fadeInUp {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInDown {
-    0% {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Section Titles */
-.section-title {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-    color: #64ffda;
-    text-align: center;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(100, 255, 218, 0.1);
-    opacity: 0;
-    transform: translateY(-20px);
-    animation: fadeInDown 0.8s ease forwards;
-}
-
-/* Social Icons in Hero */
-.social-links a {
-    margin: 0 10px;
-    font-size: 2rem;
-    color: #fff;
-    transition: color 0.3s ease;
-}
-
-.social-links a:hover {
-    color: #64ffda;
-}
-
-/* Root-level smooth scrolling */
-html {
-    scroll-behavior: smooth;
-}
-
-/* Skills Grid - Mini Cards */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    width: 100%;
-    padding: 1.5rem;
-}
-
-.skill-card {
-    background: rgba(17, 34, 64, 0.9);
-    padding: 1.5rem;
-    border-radius: 8px;
-    text-align: center;
-    transition: transform 0.3s ease, background-color 0.3s ease;
-    border: 1px solid rgba(100, 255, 218, 0.1);
-}
-
-.skill-card:hover {
-    transform: translateY(-5px);
-    background-color: rgba(100, 255, 218, 0.1);
-}
-
-.skill-card h3 {
-    color: #64ffda;
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-/* Achievements Grid - Mini Cards */
-.achievements-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    width: 100%;
-    padding: 1.5rem;
-}
-
-.achievement-card {
-    background: rgba(17, 34, 64, 0.9);
-    padding: 1.5rem;
-    border-radius: 8px;
-    text-align: center;
-    transition: transform 0.3s ease, background-color 0.3s ease;
-    border: 1px solid rgba(100, 255, 218, 0.1);
-}
-
-.achievement-card:hover {
-    transform: translateY(-5px);
-    background-color: rgba(100, 255, 218, 0.1);
-}
-
-/* Achievement heading to match Skills headings */
-.achievement-card h3 {
-    color: #64ffda;
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-.achievement-card p {
-    color: #8892b0;
-    font-size: 0.95rem;
-}
-
-/* Certificate Button */
-.certificate-button {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.5rem 1rem;
-    background: transparent;
-    border: 2px solid #64ffda;
-    color: #64ffda;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background 0.3s ease, color 0.3s ease;
-}
-
-.certificate-button:hover {
-    background: rgba(100, 255, 218, 0.1);
-}
-
-/* Contact Section - Buttons */
-.contact-info {
-    margin-top: 20px;
-    display: flex;
-    justify-content: space-between; /* This ensures the buttons are at the opposite ends */
-    gap: 1rem; /* Add space between the buttons */
-    width: 100%;
-  }
-  
-  .certificate-button {
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 0.5rem 1rem;
-    background: transparent;
-    border: 2px solid #64ffda;
-    color: #64ffda;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background 0.3s ease, color 0.3s ease;
-    flex: 1; /* Makes the buttons grow equally */
-    text-align: center;
-    max-width: 200px; /* Limit button width */
-  }
-  
-  .certificate-button:hover {
-    background: rgba(100, 255, 218, 0.1);
-  }
-  
-  .certificate-button:focus {
-    outline: none; /* Remove default focus outline */
-  }
-  
-  /* Ensures spacing and proper alignment */
-  .contact-info button {
-    width: 100%;
-    max-width: 250px;
-  }
-  
-  @media screen and (max-width: 768px) {
-    .contact-info {
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-    }
-  
-    .certificate-button {
-      width: 100%;
-    }
-  }
-  
-
-/* Responsive adjustments */
+/* ── Mobile timeline ── */
 @media screen and (max-width: 768px) {
-  /* Hamburger visible on mobile */
-  .hamburger {
-    display: block;
-    cursor: pointer;
-    font-size: 2rem;
-    color: #fff;
-  }
-  
-  /* Hide nav-links by default and style as a dropdown overlay */
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: rgba(10, 25, 47, 0.95);
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 0;
-  }
-  
-  .nav-links.active {
-    display: flex;
-  }
-  
-  .navbar .nav-links {
-    flex-direction: column;
-  }
-  
-  .hero {
-    margin-top: 4rem;
-  }
-  
-  .hero-content h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .hero-subtitle {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-  }
-  
-  .second-line {
-    font-size: 1.1rem;
-  }
-  
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 1rem;
-    width: 100%;
-  }
-  
-  .project-card {
-    width: 100%;
-    margin: 1rem;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .card, .technologies-card, .project-card, .about-card {
-    width: 100%;
-  }
-  
-  /* Adjust grids for skills & achievements on mobile */
-  .skills-grid, .achievements-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Additional adjustments for very small screens */
-@media screen and (max-width: 480px) {
-  section {
-    margin: 1.5rem 0.75rem;
-    padding: 0.75rem;
-  }
-  
-  .about-card, .technologies-card, .project-card {
-    margin: 1rem 0.75rem;
-    padding: 1rem;
-  }
+  .timeline-header { flex-direction: column; }
+  .tech-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; align-items: center; }
 }
