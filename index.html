@@ -1,370 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Justin Sebastian | Portfolio</title>
-  <!-- Link to your external stylesheet inspired by the reference -->
-  <link rel="stylesheet" href="styles.css" />
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <!-- Font Awesome for icons -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
-  <!-- AOS Animation CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Sebastian</title>
+<meta name="claude:search" content="Personal portfolio website for a software engineering graduate. Visitors read about his projects, skills, experience and certificates, download his CV and find his LinkedIn and GitHub. White page cut into flat emerald, pink and black blocks, with a drawn route map of his path so far.">
+<meta name="description" content="Justin Sebastian, software engineering graduate from Anglia Ruskin University. Backend, data and machine learning projects in Java, Python and SQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0a0a0a,#eef5f1);--soft:light-dark(#4a5550,#a9bcb2);--em:#00a86b;--emd:light-dark(#00875a,#3fd39a);--pink:light-dark(#ffd6e0,#3a2229);--pinkink:light-dark(#0a0a0a,#ffd6e0);--blk:light-dark(#0a0a0a,#000);--line:light-dark(#d9dedb,#1d3a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn.solid{background:var(--ink);color:var(--bg)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="hamburger">
-      <i class="fas fa-bars"></i>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+nav .me{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;overflow-x:auto}
+nav .links a{text-decoration:none;font-weight:500;padding:10px 0;white-space:nowrap}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:40px;padding:0 14px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Justin Sebastian</a>
+    <div class="links">
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
     </div>
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#achievements">Achievements</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
+    <a class="btn solid" href="https://jseb0.github.io/Portfolio/Justin_Sabu_Sebastian_CV.pdf">Download CV</a>
+  </div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-bottom:2px solid var(--ink)}
+.hero .txt{padding:clamp(40px,7vw,96px) clamp(16px,4vw,56px) clamp(40px,6vw,72px) max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px))}
+.hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1;margin-bottom:24px}
+.hero p{max-width:34em;color:var(--soft);margin:0 0 16px}
+.hero p.lead{color:var(--ink);font-size:clamp(18px,2vw,21px)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{list-style:none;padding:0;margin:32px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{background:var(--pink);color:var(--pinkink);padding:6px 12px;font-size:15px;font-weight:500}
+.map{background:var(--em);position:relative;min-height:440px;color:#04140d;border-left:2px solid var(--ink)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .cap{position:absolute;left:24px;bottom:18px;font-weight:700;font-size:15px}
+.road{stroke-dasharray:14 12;animation:drive 1.6s linear infinite}
+@keyframes drive{to{stroke-dashoffset:-26}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.map{border-left:0;border-top:2px solid var(--ink);min-height:420px}}
+</style>
+<header class="hero" id="top">
+  <div class="txt">
+    <h1>Software engineer, ready for a first proper role.</h1>
+    <p class="lead">I've just finished a BSc in Software Engineering at Anglia Ruskin University. I build data pipelines, APIs and machine learning tools, mostly in Python.</p>
+    <p>I currently drive delivery routes. Nothing makes you better at debugging than finding flat 14B when the building only goes up to 12.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#work">See my projects</a>
+      <a class="btn" href="mailto:justin.sebastian2004@outlook.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/j-seb0/">LinkedIn</a>
+    </div>
+    <ul class="facts">
+      <li>Southend-on-Sea, Essex</li>
+      <li>Open to London, Essex or relocating</li>
+      <li>Can start now</li>
+      <li>Full UK driving licence</li>
     </ul>
-  </nav>
+  </div>
+  <div class="map" aria-label="Route map of my path so far: A-levels in Southend, BSc at Anglia Ruskin, industry programmes, final-year ML project, and next your team">
+    <svg id="route" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" role="img"></svg>
+    <div class="cap">The route so far</div>
+  </div>
+</header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-content" data-aos="fade-up">
-      <h1>Hi, I'm <span class="gradient-text">Justin Sebastian</span></h1>
-      <p class="hero-subtitle"><span id="typewriter"></span><span class="cursor">|</span></p>
-      <p class="hero-subtitle second-line">Coding | Trading | Reselling</p>
-      <div class="social-links" data-aos="fade-up" data-aos-delay="200">
-        <a href="https://www.linkedin.com/in/j-seb0/" target="_blank">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="https://github.com/Jseb0" target="_blank">
-          <i class="fab fa-github"></i>
-        </a>
-      </div>
-      <div class="hero-buttons">
-        <a href="#projects" class="cta-button">View My Work</a>
-        <a href="Justin_Sebastian_Graduate_CV.docx" download class="cta-button cta-secondary">
-          <i class="fas fa-download"></i> Download CV
-        </a>
-      </div>
+<style>
+section{padding:clamp(56px,8vw,104px) 0;border-bottom:2px solid var(--ink)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
+.head p{max-width:30em;color:var(--soft);margin:0}
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:2px solid var(--ink);margin-bottom:28px}
+.feat .body{padding:clamp(24px,4vw,44px)}
+.feat .side{background:var(--blk);color:#eef5f1;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.feat h3{font-size:clamp(28px,3.6vw,40px);margin:10px 0 16px}
+.tag{display:inline-block;background:var(--em);color:#04140d;font-weight:700;font-size:14px;padding:4px 10px}
+.feat p{margin:0 0 14px;max-width:36em}
+.stat{border-top:2px solid #2b3a33;padding-top:14px;color:#a9bcb2;font-size:16px}.stat:first-child{border-top:0;padding-top:0}.stat b{display:block;color:#3fd39a;font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1}
+.flow div{border:2px solid #eef5f1;padding:12px 14px;font-weight:500}
+.flow div b{display:block;color:#3fd39a;font-size:14px;font-weight:700}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:16px 0 0}
+.stack li{border:1.5px solid currentColor;padding:3px 9px;font-size:14px;font-weight:500}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.item{padding:28px 28px 28px 0;border-bottom:1.5px solid var(--line)}
+.item:nth-child(2n){padding-left:28px;padding-right:0;border-left:1.5px solid var(--line)}
+.item h3{font-size:22px;margin-bottom:8px}
+.item p{margin:0;color:var(--soft);max-width:36em}
+.item .meta{font-size:14px;font-weight:700;color:var(--emd);margin-bottom:6px}
+.item a{font-weight:700;font-size:15px;display:inline-block;margin-top:12px}
+.more{margin-top:32px}
+@media(max-width:820px){.feat{grid-template-columns:1fr}.list{grid-template-columns:1fr}.item,.item:nth-child(2n){padding:24px 0;border-left:0}}
+</style>
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>What I've built at uni and on my own. Code is on my GitHub.</p>
     </div>
-  </section>
 
-  <!-- About Section -->
-  <section id="about">
-    <div class="card about-card" data-aos="fade-right">
-      <h2 class="section-title">About Me</h2>
-      <p>
-        I am a driven Software Engineering student at Anglia Ruskin University with a passion for innovative solutions. Combining my technical skills with entrepreneurial experience in trading and reselling, I thrive in dynamic environments where creativity and analytical thinking converge.
-      </p>
-      <p>
-        I continuously seek new challenges, whether through hands-on projects or market analysis, and I’m dedicated to making a meaningful impact in the tech industry.
-      </p>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills">
-    <div class="card" data-aos="fade-left">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>Programming</h3>
-          <p>Java, C, C++, Java, Python, SQL, Bash</p>
-        </div>
-        <div class="skill-card">
-          <h3>Analytical Thinking</h3>
-          <p>Problem solving &amp; Analysis</p>
-        </div>
-        <div class="skill-card">
-          <h3>Time Management</h3>
-          <p>Efficient multitasking</p>
-        </div>
-        <div class="skill-card">
-          <h3>Languages</h3>
-          <p>English</p>
-        </div>
+    <article class="feat">
+      <div class="body">
+        <span class="tag">Final-year project</span>
+        <h3>Blood Test Interpretation System</h3>
+        <p>A Python machine learning system that classifies full blood count and liver results, then explains them in plain English in line with NHS guidance.</p>
+        <p>I compared four classifiers using accuracy, weighted F1 and five-fold cross-validation. SHAP shows which values drove each prediction, and you can use it through a Streamlit app or the command line.</p>
+        <ul class="stack"><li>Python</li><li>scikit-learn</li><li>SHAP</li><li>Streamlit</li><li>pandas</li></ul>
       </div>
-    </div>
-  </section>
-
-  <!-- Achievements / Certifications Section -->
-  <section id="achievements">
-    <div class="card" data-aos="fade-up">
-      <h2 class="section-title">Achievements &amp; Certifications</h2>
-      <div class="achievements-grid">
-        <div class="achievement-card">
-          <h3>Goldman Sachs Virtual Experience</h3>
-          <p>November 2024</p>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/MBA4MnZTNFEoJZGnk/NPdeQ43o8P9HJmJzg_MBA4MnZTNFEoJZGnk_LpooRYQY92BZG66J6_1731618395603_completion_certificate.pdf" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
-        <div class="achievement-card">
-          <h3>Wells Fargo Job Simulation</h3>
-          <p>November 2024</p>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/nkmk7gJitYs4TBvoA/9Wvq4L2WCFQDyyPp3_nkmk7gJitYs4TBvoA_LpooRYQY92BZG66J6_1731680385987_completion_certificate.pdf" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
-        <div class="achievement-card">
-          <h3>Verizon Cloud Simulation</h3>
-          <p>November 2024</p>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/uu47f3odrfruEWjKw/aNJGnRtgfiK5fQqcR_uu47f3odrfruEWjKw_LpooRYQY92BZG66J6_1731620513821_completion_certificate.pdf" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
-        <div class="achievement-card">
-          <h3>HSBC Digital Business Simulation</h3>
-          <p>November 2024</p>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/jCtDBF7kyfRqQpxp6/eLtRmdoYbFE5oHAQj_jCtDBF7kyfRqQpxp6_LpooRYQY92BZG66J6_1731684265306_completion_certificate.pdf" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
-        <div class="achievement-card">
-          <h3>Accenture Coding Simulation</h3>
-          <p>November 2024</p>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/T6kdcdKSTfg2aotxT/XvvYRvb2YpfkyA52H_T6kdcdKSTfg2aotxT_LpooRYQY92BZG66J6_1731868204651_completion_certificate.pdf" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
-        <div class="achievement-card">
-          <h3>Amazon Insight Program</h3>
-          <p>April 2025</p>
-          <a href="https://experience.springpod.co.uk/certificates/mz8lxzh2vr" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
-        <div class="achievement-card">
-          <h3>Springpod Software Development</h3>
-          <p>April 2025</p>
-          <a href="https://experience.springpod.co.uk/certificates/y6rucphryf" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
-        <div class="achievement-card">
-          <h3>Fujitsu Cloud Computing</h3>
-          <p>April 2025</p>
-          <a href="https://experience.springpod.co.uk/certificates/qvuqgofe5a" target="_blank" class="certificate-button">View Certificate</a>
-        </div>
+      <div class="side" aria-label="Results">
+        <div class="stat"><b>78.3%</b>accuracy from the best model on the BUPA liver-disorders dataset</div>
+        <div class="stat"><b>87.5%</b>of abnormal results correctly caught (abnormal recall)</div>
+        <div class="stat"><b>4</b>classifiers compared with five-fold cross-validation</div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- Education Section -->
-  <section id="education">
-    <div class="card" data-aos="fade-right">
-      <h2 class="section-title">Education</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h3>BSc (Hons) Software Engineering</h3>
-              <span class="timeline-date">Sep 2023 — Present</span>
-            </div>
-            <p class="timeline-org">Anglia Ruskin University, Cambridge</p>
-            <p class="timeline-detail">Object-Oriented Programming · Advanced OOP · Machine Learning · Cloud Computing · Digital Security · Human-Computer Interaction · Operating Systems · Software Principles</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h3>A-Levels</h3>
-              <span class="timeline-date">Sep 2020 — Jun 2023</span>
-            </div>
-            <p class="timeline-org">St Thomas More High School for Boys, Southend-on-Sea</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <div class="list" id="projects"></div>
+    <p class="more"><a class="btn" href="https://github.com/Jseb0">All repositories on GitHub</a></p>
+  </div>
+</section>
 
-  <!-- Experience Section -->
-  <section id="experience">
-    <div class="card" data-aos="fade-left">
-      <h2 class="section-title">Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h3>Dotcom Delivery Driver</h3>
-              <span class="timeline-date">Sep 2025 — Present</span>
-            </div>
-            <p class="timeline-org">Tesco Plc, Cambridge</p>
-            <p class="timeline-detail">Consistently met daily delivery KPIs across 60-80 stop routes. Noticed and documented inefficiencies in routing software, sparking further interest in backend systems.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h3>Delivery Driver</h3>
-              <span class="timeline-date">Jul 2025 — Sep 2025</span>
-            </div>
-            <p class="timeline-org">Luqs Ltd (Amazon Network), Basildon</p>
-            <p class="timeline-detail">Completed high-volume daily routes under tight SLA windows across the Amazon delivery network.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h3>Production Operative</h3>
-              <span class="timeline-date">Apr 2024 — Jun 2024</span>
-            </div>
-            <p class="timeline-org">Gap Personnel, Southend-on-Sea</p>
-            <p class="timeline-detail">Operated industrial machinery and conducted quality assurance checks in a fast-paced factory environment.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech Stack Section -->
-  <section id="techstack">
-    <div class="card" data-aos="fade-up">
-      <h2 class="section-title">Tech Stack</h2>
-      <div class="tech-grid">
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"><span>Java</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot"><span>Spring Boot</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><span>Python</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#"><span>C#</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"><span>C++</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"><span>GitHub</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins"><span>Jenkins</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" alt="IntelliJ"><span>IntelliJ</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="card" data-aos="fade-right">
-      <h2 class="section-title">Projects &amp; Ventures</h2>
-      <div class="projects-grid">
-
-        <div class="project-card">
-          <div class="project-tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Jenkins</span></div>
-          <h3>Backend Search Feature</h3>
-          <p>Built a search feature within an existing Java Spring Boot codebase and configured a Jenkins CI/CD pipeline to automate builds. Completed as part of an Accenture engineering programme.</p>
-          <a href="https://github.com/Jseb0" target="_blank" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-tags"><span class="tag">Java</span><span class="tag">ERD</span><span class="tag">IntelliJ</span></div>
-          <h3>Portfolio Management System</h3>
-          <p>Designed and built a financial portfolio management system end-to-end. Started with an entity relationship diagram, then developed the full Java application and published to GitHub.</p>
-          <a href="https://github.com/Jseb0" target="_blank" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-tags"><span class="tag">Python</span><span class="tag">Cloud</span><span class="tag">Security</span></div>
-          <h3>Cloud-Native VPN Testing</h3>
-          <p>Wrote Python scripts to evaluate a hypothetical VPN against cloud-native criteria including scalability, resilience and portability. Researched OWASP risks and documented findings.</p>
-          <a href="https://github.com/Jseb0" target="_blank" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-tags"><span class="tag">Security</span><span class="tag">Hashcat</span><span class="tag">Cryptography</span></div>
-          <h3>Password Security Analysis</h3>
-          <p>Audited a simulated credential store, identified deprecated MD5/SHA-1 hashing algorithms and used Hashcat to demonstrate real-world risk. Proposed bcrypt/Argon2 remediation.</p>
-          <a href="https://github.com/Jseb0" target="_blank" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
-        </div>
-
-        <div class="project-card" onclick="window.open('https://github.com/Jseb0?tab=repositories', '_blank')">
-          <div class="project-tags"><span class="tag">All Projects</span></div>
-          <h3>More on GitHub</h3>
-          <p>Browse all of my coding projects, experiments and technical work on GitHub.</p>
-          <a href="https://github.com/Jseb0" target="_blank" class="project-link"><i class="fab fa-github"></i> View All Repositories</a>
-        </div>
-
-        <div class="project-card" onclick="window.open('https://www.depop.com/sourced_ldn/', '_blank')">
-          <div class="project-tags"><span class="tag">E-Commerce</span><span class="tag">Business</span></div>
-          <h3>Reseller Venture</h3>
-          <p>Founded and managed a successful online reseller store on Depop, handling sourcing, pricing, logistics and customer service independently.</p>
-          <a href="https://www.depop.com/sourced_ldn/" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Store</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-<section id="contact">
-  <div class="card" data-aos="fade-up">
-    <h2 class="section-title">Contact</h2>
-    <p>
-      If you'd like to connect or learn more about my work, feel free to reach out!
-    </p>
-    <div class="contact-info">
-      <button class="certificate-button" onclick="window.location.href='mailto:justin.seb.2004@gmail.com'">Email Me</button>
-      <button class="certificate-button" onclick="window.open('https://www.linkedin.com/in/j-seb0/', '_blank')">View LinkedIn</button>
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink)}
+.skills>div{padding:28px}
+.skills>div+div{border-left:2px solid var(--ink)}
+.skills h3{font-size:22px;margin-bottom:14px}
+.skills .p{background:var(--pink);color:var(--pinkink)}
+.skills .p .stack li{border-color:var(--pinkink)}
+.skills .stack{margin:0}
+@media(max-width:820px){.skills{grid-template-columns:1fr}.skills>div+div{border-left:0;border-top:2px solid var(--ink)}}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p>Covers both software development and IT support roles.</p></div>
+    <div class="skills">
+      <div><h3>Programming and data</h3><ul class="stack"><li>Python</li><li>Java</li><li>C++</li><li>SQL</li><li>SQLite</li><li>pandas</li><li>NumPy</li><li>Jupyter</li></ul></div>
+      <div class="p"><h3>Machine learning and dev</h3><ul class="stack"><li>scikit-learn</li><li>SHAP</li><li>Cross-validation</li><li>FastAPI</li><li>Streamlit</li><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>AWS</li></ul></div>
+      <div><h3>IT support and networking</h3><ul class="stack"><li>Windows</li><li>Microsoft 365</li><li>Active Directory</li><li>Hardware and software troubleshooting</li><li>Device setup</li><li>IP, DNS and DHCP</li><li>Cisco Packet Tracer</li></ul></div>
     </div>
   </div>
 </section>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Justin Sebastian. All rights reserved.</p>
-  </footer>
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.exp h3{font-size:24px;margin-bottom:18px}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--em)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;background:var(--bg);border:4px solid var(--ink);border-radius:50%}
+.tl .when{font-size:14px;font-weight:700;color:var(--emd)}
+.tl b{display:block;font-size:19px}
+.tl span{color:var(--soft);font-size:16px}
+@media(max-width:760px){.exp{grid-template-columns:1fr}}
+</style>
+<section id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience and education</h2></div>
+    <div class="exp">
+      <div><h3>Work</h3><ol class="tl" id="jobs"></ol></div>
+      <div><h3>Education</h3><ol class="tl" id="edu"></ol></div>
+    </div>
+  </div>
+</section>
 
-  <!-- Back to top button -->
-  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <i class="fas fa-arrow-up"></i>
-  </button>
+<style>
+#certificates{background:var(--blk);color:#eef5f1;border-bottom:0}
+#certificates .head p{color:#a9bcb2}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px;background:#2b3a33;border:2px solid #2b3a33}
+.certs a{background:var(--blk);padding:20px 22px;text-decoration:none;display:block;min-height:110px}
+.certs a:hover{background:#0f2a1e}
+.certs b{display:block;font-size:19px}
+.certs span{color:#a9bcb2;font-size:15px}
+.certs em{font-style:normal;color:#3fd39a;font-weight:700;font-size:14px;display:block;margin-top:8px}
+</style>
+<section id="certificates">
+  <div class="wrap">
+    <div class="head"><h2>Certificates</h2><p>Anthropic courses on Claude, plus virtual work experience run by Forage and Springpod. Each one links to its certificate.</p></div>
+    <div class="certs" id="certs"></div>
+  </div>
+</section>
 
-  <!-- AOS Animation Script -->
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script>
-    AOS.init({ once: true });
-  </script>
-  <!-- Hamburger Toggle Script -->
-  <script>
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    hamburger.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
-  </script>
-  <!-- Typewriter Script -->
-  <script>
-    const words = ['Software Engineer', 'Java Developer', 'Backend Developer', 'Final Year Student'];
-    let wi = 0, ci = 0, deleting = false;
-    const el = document.getElementById('typewriter');
-    function type() {
-      const word = words[wi];
-      if (!deleting) {
-        el.textContent = word.substring(0, ci + 1);
-        ci++;
-        if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
-      } else {
-        el.textContent = word.substring(0, ci - 1);
-        ci--;
-        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
-      }
-      setTimeout(type, deleting ? 60 : 100);
-    }
-    type();
-  </script>
-  <!-- Back to top visibility -->
-  <script>
-    window.addEventListener('scroll', () => {
-      document.getElementById('backToTop').style.opacity = window.scrollY > 400 ? '1' : '0';
-    });
-  </script>
-  <!-- Active nav on scroll -->
-  <script>
-    const sections = document.querySelectorAll('section[id]');
-    const navAs = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
-      navAs.forEach(a => {
-        a.classList.remove('active-link');
-        if (a.getAttribute('href') === '#' + current) a.classList.add('active-link');
-      });
-    });
-  </script>
+<style>
+.side-hustle{background:var(--pink);color:var(--pinkink)}
+.side-hustle .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:center}
+.side-hustle p{margin:0 0 14px;max-width:36em}
+.side-hustle .btn{border-color:var(--pinkink);color:var(--pinkink)}
+@media(max-width:760px){.side-hustle .wrap{grid-template-columns:1fr}}
+</style>
+<section class="side-hustle" id="outside">
+  <div class="wrap">
+    <h2>Outside of code</h2>
+    <div>
+      <p>In 2023 I started Sourced LDN, a clothing resale shop on Depop. I sourced stock, priced it, listed it, shipped it and handled every customer message myself.</p>
+      <p>It's small, but it taught me how a business actually runs, and that customers care about whether you did what you said you'd do.</p>
+      <a class="btn" href="https://www.depop.com/sourced_ldn/">Sourced LDN on Depop</a>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--em);color:#04140d;border-bottom:2px solid var(--ink)}
+#contact h2{font-size:clamp(36px,6vw,64px);max-width:12em;margin-bottom:20px}
+#contact p{max-width:34em;margin:0 0 28px;font-size:19px}
+#contact .btn{border-color:#04140d;color:#04140d}
+#contact .btn.solid{background:#04140d;color:#fff}
+#contact .ctas{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:28px 0;font-size:14px;color:var(--soft)}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <h2>Hiring for a junior developer or IT role?</h2>
+    <p>I can start straight away and I'm happy to travel or relocate for the right job. Email me at <a href="mailto:justin.sebastian2004@outlook.com"><b>justin.sebastian2004@outlook.com</b></a>, message me on LinkedIn, or grab my CV.</p>
+    <div class="ctas">
+      <a class="btn solid" href="mailto:justin.sebastian2004@outlook.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/j-seb0/">LinkedIn</a>
+      <a class="btn" href="https://jseb0.github.io/Portfolio/Justin_Sabu_Sebastian_CV.pdf">Download CV</a>
+      <a class="btn" href="https://github.com/Jseb0">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Justin Sebastian</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const projects=[
+  {t:"Clinical Data Explorer",m:"Python, FastAPI, Docker, GitHub Actions",d:"A Python ETL pipeline that processes, validates and stores clinical trial data using Pydantic, SQLAlchemy and SQLite. FastAPI search and analytics endpoints feed a Streamlit dashboard for exploring the data. Docker Compose and GitHub Actions run Ruff, mypy and pytest so the code stays tested and reproducible."},
+  {t:"Synite",m:"My own app, private beta",d:"A free app for meeting people nearby who share your interests and turning that into actual plans: one-off meetups, filling a missing player for a game, or ongoing groups. Real accounts, matching and chat, invite-only for now with a public demo. I came up with it, designed it and I'm building it.",u:"https://synite.app",l:"See Synite"}
+];
+document.getElementById('projects').innerHTML=projects.map(p=>`<div class="item"><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<a href="${esc(p.u)}">${esc(p.l)}</a>`:''}</div>`).join('');
+
+const jobs=[
+  {w:"2025 to now",t:"Delivery driver",o:"Amazon, Basildon",d:"Running full delivery routes to a tight schedule, solo."},
+  {w:"2025",t:"Dotcom delivery driver",o:"Tesco, Cambridge",d:"Home grocery deliveries and customer contact on the doorstep."},
+  {w:"2024",t:"Production operative",o:"Gap Personnel, Southend-on-Sea",d:"Production line work to daily targets."}
+];
+const edu=[
+  {w:"2023 to 2027",t:"BSc (Hons) Software Engineering",o:"Anglia Ruskin University, Cambridge",d:"Machine learning, algorithms and data structures, relational database development, object-oriented programming."},
+  {w:"2020 to 2023",t:"A-levels",o:"St Thomas More High School for Boys, Southend-on-Sea",d:""}
+];
+const tl=a=>a.map(x=>`<li><div class="when">${esc(x.w)}</div><b>${esc(x.t)}</b><span>${esc(x.o)}${x.d?'. '+esc(x.d):''}</span></li>`).join('');
+document.getElementById('jobs').innerHTML=tl(jobs);
+document.getElementById('edu').innerHTML=tl(edu);
+
+const certs=[
+  {n:"Building with the Claude API",p:"Anthropic Education",y:"",u:"https://verify.skilljar.com/c/ypciz97bos6p"},
+  {n:"Model Context Protocol: Advanced Topics",p:"Anthropic Education",y:"",u:"https://verify.skilljar.com/c/23d65xmij9kd"},
+  {n:"Goldman Sachs",p:"Software engineering",y:"Nov 2024",u:"https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/MBA4MnZTNFEoJZGnk/NPdeQ43o8P9HJmJzg_MBA4MnZTNFEoJZGnk_LpooRYQY92BZG66J6_1731618395603_completion_certificate.pdf"},
+  {n:"Accenture",p:"Software engineering",y:"Nov 2024",u:"https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/T6kdcdKSTfg2aotxT/XvvYRvb2YpfkyA52H_T6kdcdKSTfg2aotxT_LpooRYQY92BZG66J6_1731868204651_completion_certificate.pdf"},
+  {n:"Wells Fargo",p:"Software engineering",y:"Nov 2024",u:"https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/nkmk7gJitYs4TBvoA/9Wvq4L2WCFQDyyPp3_nkmk7gJitYs4TBvoA_LpooRYQY92BZG66J6_1731680385987_completion_certificate.pdf"},
+  {n:"Verizon",p:"Cloud platform",y:"Nov 2024",u:"https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/uu47f3odrfruEWjKw/aNJGnRtgfiK5fQqcR_uu47f3odrfruEWjKw_LpooRYQY92BZG66J6_1731620513821_completion_certificate.pdf"},
+  {n:"HSBC",p:"Technology",y:"Nov 2024",u:"https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/jCtDBF7kyfRqQpxp6/eLtRmdoYbFE5oHAQj_jCtDBF7kyfRqQpxp6_LpooRYQY92BZG66J6_1731684265306_completion_certificate.pdf"},
+  {n:"Fujitsu",p:"Cloud computing",y:"Apr 2025",u:"https://experience.springpod.co.uk/certificates/qvuqgofe5a"},
+  {n:"Springpod",p:"Software development",y:"Apr 2025",u:"https://experience.springpod.co.uk/certificates/y6rucphryf"},
+  {n:"Amazon",p:"Insight programme",y:"Apr 2025",u:"https://experience.springpod.co.uk/certificates/mz8lxzh2vr"}
+];
+document.getElementById('certs').innerHTML=certs.map(c=>`<a href="${esc(c.u)}"><b>${esc(c.n)}</b><span>${esc(c.p)}${c.y?', '+esc(c.y):''}</span><em>View certificate</em></a>`).join('');
+
+// Route map in the hero
+const stops=[
+  {x:110,y:460,t:["St Thomas More High","School for Boys"],s:"A-levels, 2020–23"},
+  {x:190,y:360,t:"Anglia Ruskin",s:"BSc starts, 2023"},
+  {x:110,y:260,t:"Industry programmes",s:"8 completed, 2024–25"},
+  {x:190,y:160,t:"Final-year ML project",s:"Blood test system, 2026"},
+  {x:130,y:62,t:"Your team",s:"Next stop",last:true}
+];
+const d=stops.map((p,i)=>{if(!i)return`M${p.x} ${p.y}`;const q=stops[i-1],my=(q.y+p.y)/2;return`C${q.x} ${my} ${p.x} ${my} ${p.x} ${p.y}`}).join(' ');
+const ink='#04140d';
+let s=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="22" stroke-linecap="round"/>
+<path class="road" d="${d}" fill="none" stroke="#fff" stroke-width="3"/>`;
+s+=stops.map(p=>{
+  const ax=Math.max(p.x,190)+40,anchor='start';
+  const pin=p.last?`<rect x="${p.x-16}" y="${p.y-16}" width="32" height="32" fill="#ffd6e0" stroke="${ink}" stroke-width="4"/>`
+    :`<circle cx="${p.x}" cy="${p.y}" r="14" fill="#fff" stroke="${ink}" stroke-width="4"/>`;
+  return `${pin}${[].concat(p.t).map((l,i,a)=>`<text x="${ax}" y="${p.y-4-(a.length-1-i)*24}" text-anchor="${anchor}" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="22" fill="${ink}">${esc(l)}</text>`).join('')}
+<text x="${ax}" y="${p.y+20}" text-anchor="${anchor}" font-family="Schibsted Grotesk,sans-serif" font-weight="500" font-size="17" fill="${ink}">${esc(p.s)}</text>`;
+}).join('');
+document.getElementById('route').innerHTML=s;
+}
+</script>
 </body>
 </html>
